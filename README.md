@@ -1,4 +1,4 @@
-# Personalized Content Dashboard [Live App](https://personalized-content-dashboard-yeshwanthkr.vercel.app/)
+# Personalized Content Dashboard [Live App](https://content-dashboard.yeshwanth.online)
 
 This project is a dynamic and interactive "Personalized Content Dashboard" built as a solution to the SDE Intern - Frontend Development Assignment. The application allows users to track and interact with personalized content from various sources like news and movie recommendations in an engaging interface.
 

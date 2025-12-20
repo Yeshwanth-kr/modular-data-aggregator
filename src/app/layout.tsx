@@ -6,6 +6,9 @@ import { ThemeManager } from "@/components/ThemeManager";
 export const metadata: Metadata = {
   title: "Personalized Content Dashboard",
   description: "Your daily dashboard for news, media, and more.",
+  icons: {
+    icon: '/icon.png', // Path to the favicon in the /public directory
+  }
 };
 
 export default function RootLayout({
