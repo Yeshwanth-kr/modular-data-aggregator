@@ -40,7 +40,7 @@ A production-grade content dashboard that orchestrates multiple external data st
 git clone https://github.com/Yeshwanth-kr/modular-data-aggregator.git
 npm install
 npm run dev
-npm test # Run Jest Suite
+npm run test # Run Jest Suite
 npx cypress run # Run E2E Suite
 ```
 
