@@ -1,7 +1,8 @@
 {
-  "name": "personalized-content-dashboard",
+  "name": "modular-data-aggregator",
   "version": "0.1.0",
-  "description": "Your daily dashboard for news, media, and more.",
+  "description": "Modular data aggregator and personalized daily dashboard for news, media, and custom feeds.",
+  "homepage": "https://feed.yeshwanth.net",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -14,11 +15,17 @@
   "license": "ISC",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Yeshwanth-kr/personalized-content-dashboard/"
+    "url": "https://github.com/Yeshwanth-kr/modular-data-aggregator"
   },
   "keywords": [
-    "personalized-content-dashboard",
-    "Your daily dashboard for news, media, and more."
+      "nextjs",
+      "react",
+      "typescript",
+      "redux-toolkit",
+      "tailwindcss",
+      "react-dnd",
+      "dashboard",
+      "data-aggregator"
   ],
   "dependencies": {
     "@reduxjs/toolkit": "^2.8.2",
