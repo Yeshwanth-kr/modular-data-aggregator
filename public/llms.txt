@@ -1,0 +1,16 @@
+# Personalized Content Dashboard (Modular Data Aggregator)
+
+> Modular data aggregator and personalized daily dashboard for aggregating, filtering, dragging-and-dropping, and bookmarking news, media, and custom feeds, built by V Yeshwanth Krishna.
+
+## Resources
+
+- [Personalized Content Dashboard](https://feed.yeshwanth.net/): Live Next.js web application for personalized tech news and custom content feeds.
+- [Source Code Repository](https://github.com/Yeshwanth-kr/modular-data-aggregator): Public Next.js 15, React 19, TypeScript, Redux Toolkit, and Tailwind CSS codebase.
+- [Author Portfolio](https://yeshwanth.net/): Full-stack engineering portfolio and browser utilities by V Yeshwanth Krishna.
+- [Sitemap](https://feed.yeshwanth.net/sitemap.xml): XML sitemap for search engines and AI agents.
+
+## Key Features
+
+- **Modular Feed Aggregation:** Fetches and renders curated technology headlines via Next.js App Router API routes (`/api/news`) with debounced search filtering.
+- **Drag-and-Drop & Favorites:** Reorder feed cards via `react-dnd` and persist favorite articles in Redux state.
+- **Theme Persistence:** Seamless light/dark mode switching synchronized with user preferences.

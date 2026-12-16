@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:feed.yeshwanth.net:documentation:llms",
+      "displayName": "Personalized Content Dashboard Documentation",
+      "type": "text/markdown",
+      "url": "https://feed.yeshwanth.net/llms.txt",
+      "representativeQueries": [
+        "What features does the Personalized Content Dashboard at feed.yeshwanth.net offer?",
+        "How does the modular data aggregator fetch and organize feeds?"
+      ]
+    }
+  ]
+}

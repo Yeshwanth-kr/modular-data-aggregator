@@ -1,0 +1,12 @@
+.git
+.github
+.gitignore
+.next
+node_modules
+cypress
+assets
+*.zip
+.env*
+Dockerfile
+docker-compose.yml
+README.md

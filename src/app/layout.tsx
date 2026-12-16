@@ -1,13 +1,14 @@
 import "./globals.css";
-import type { Metadata } from "next";
+import type { Metadata, Viewport} from "next";
 import { ReduxProvider } from "@/store/ReduxProvider";
 import { ThemeManager } from "@/components/ThemeManager";
 
+export const viewport: Viewport = { themeColor: "#0f172a" };
 export const metadata: Metadata = {
   metadataBase: new URL("https://feed.yeshwanth.net"),
   title: "Personalized Content Dashboard — Modular News & Media Feed",
   description:
-    "Your daily modular dashboard for aggregating, filtering, and reading news, media, and custom feeds in one place.",
+  "Your daily modular dashboard for aggregating, filtering, and reading news, media, and custom feeds in one place.",
   authors: [{ name: "V Yeshwanth Krishna", url: "https://yeshwanth.net" }],
   robots: {
     index: true,
@@ -16,19 +17,26 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
+  manifest: "/site.webmanifest",
   icons: {
-    icon: "/icon.png",
+    icon: [
+      { url: "/favicon.ico" },
+      { url: "/favicon-96x96.png", sizes: "96x96", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
   },
   openGraph: {
     type: "website",
     url: "https://feed.yeshwanth.net/",
     title: "Personalized Content Dashboard — Modular News & Media Feed",
+    images: ["/web-app-manifest-512x512.png"],
     description:
-      "Your daily modular dashboard for aggregating, filtering, and reading news, media, and custom feeds in one place.",
+    "Your daily modular dashboard for aggregating, filtering, and reading news, media, and custom feeds in one place.",
   },
   twitter: {
     card: "summary",
     title: "Personalized Content Dashboard — Modular News & Media Feed",
+    images: ["/web-app-manifest-512x512.png"],
     description:
       "Daily modular dashboard for news, media, and custom content feeds.",
   },
@@ -57,7 +65,8 @@ export default function RootLayout({
 
   return (
     <html lang="en" className="h-full">
-      <body className="h-full vsc-initialized">
+      <head><link rel="ard" href="/.well-known/ard.json" /></head>
+      <body className="h-full">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
