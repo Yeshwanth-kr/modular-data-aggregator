@@ -5,7 +5,13 @@ import nextPlugin from "@next/eslint-plugin-next";
 
 export default tseslint.config(
   {
-    ignores: [".next/**", "node_modules/**", "cypress/**"],
+    ignores: [
+      ".next/**",
+      "node_modules/**",
+      "cypress/**",
+      "babel.config.js",
+      "cypress.config.ts",
+    ],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,
