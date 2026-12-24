@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useCallback, useRef } from "react";
 import { useDrag, useDrop } from "react-dnd";
 import { ContentCard } from "./ContentCard";
 import { ContentItem } from "@/types";
@@ -38,11 +38,17 @@ export const DraggableContentCard: React.FC<DraggableContentCardProps> = ({
     }),
   });
 
-  // Initialize the refs for drag and drop
-  drag(drop(ref));
+  // Connect drag and drop once the DOM node exists
+  const attachRef = useCallback(
+    (node: HTMLDivElement | null) => {
+      ref.current = node;
+      drag(drop(node));
+    },
+    [drag, drop]
+  );
 
   return (
-    <div ref={ref} style={{ opacity: isDragging ? 0.5 : 1, cursor: "move" }}>
+    <div ref={attachRef} style={{ opacity: isDragging ? 0.5 : 1, cursor: "move" }}>
       <ContentCard item={item} />
     </div>
   );

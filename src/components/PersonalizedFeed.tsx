@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { AppDispatch, RootState } from "@/store/store";
 import { fetchAllContent } from "@/store/slices/contentSlice";
@@ -17,28 +17,32 @@ export const PersonalizedFeed = () => {
     (state: RootState) => state.content
   );
 
-  // Use local state to manage the order of cards
-  const [cards, setCards] = useState<ContentItem[]>([]); // Use ContentItem[]
-
   useEffect(() => {
     if (status === "idle") {
       dispatch(fetchAllContent());
     }
   }, [status, dispatch]);
 
-  // Update local state when Redux data changes
-  useEffect(() => {
-    const allContent = [...news, ...recommendations];
-    const filteredContent = allContent.filter((item) => {
+  // Filtered content is derived from the Redux state
+  const filteredContent = useMemo<ContentItem[]>(() => {
+    const term = searchTerm.toLowerCase();
+    return [...news, ...recommendations].filter((item) => {
       const title = item.title || "";
       const description = item.description || item.overview || item.text || "";
       return (
-        title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        description.toLowerCase().includes(searchTerm.toLowerCase())
+        title.toLowerCase().includes(term) ||
+        description.toLowerCase().includes(term)
       );
     });
-    setCards(filteredContent);
   }, [news, recommendations, searchTerm]);
+
+  // Local state keeps the drag order, and resets when the content changes
+  const [cards, setCards] = useState(filteredContent);
+  const [prevContent, setPrevContent] = useState(filteredContent);
+  if (filteredContent !== prevContent) {
+    setPrevContent(filteredContent);
+    setCards(filteredContent);
+  }
 
   const moveCard = (dragIndex: number, hoverIndex: number) => {
     const dragCard = cards[dragIndex];
