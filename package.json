@@ -30,7 +30,7 @@
   "dependencies": {
     "@reduxjs/toolkit": "^2.16.0",
     "axios": "^1.10.0",
-    "framer-motion": "^12.23.6",
+    "framer-motion": "^15.0.3",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dnd": "^16.0.1",
